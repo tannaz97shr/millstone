@@ -975,3 +975,7 @@ _None yet._
     - A run on a later day adds that day's set beside the old one.
   - **`--remove`** deletes every `demo-*` order and the demo guests they leave. The MS-numbers keep their gaps.
   - **Tested on the emulator (8 Oct 2026):** the dry run, `--yes` (MS-1057 to 1070, 11 steps), a rerun (0 placed, 0 steps), then `--remove --yes` and a dry run showing 0 left. One Northcote line (Seeded sandwich loaf, seeded sold out today) was dropped.
+
+- **Social preview image (1 Dec 2026):** `src/app/opengraph-image.tsx` draws a 1200×630 PNG at build time (wordmark, headline, three branches, a millstone mark); copy lives in `shellContent.previewImage`. X/Twitter uses the same image through `twitter.card: "summary_large_image"`.
+  - `ImageResponse` can't read CSS variables or WOFF2, so `src/shared/og/previewTokens.ts` mirrors `tokens.json` colours and `src/shared/og/fonts/` holds TTF copies of Bitter 700 and Atkinson 400/700. Keep both in sync if the design system changes.
+  - `metadataBase` comes from `siteUrlFrom(process.env)` (SITE_URL, else Vercel's production domain), so `og:image` is an absolute `https://millstone-two.vercel.app/opengraph-image…` URL on live.
